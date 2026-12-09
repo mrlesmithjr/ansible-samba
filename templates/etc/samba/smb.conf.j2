@@ -8,7 +8,6 @@
         server role = {{ samba_server_role }}
         workgroup = {{ samba_ad_info.netbios_domain_name|upper }}
 
-        # custom global settings (e.g. include = /etc/samba/conf.d/shares.conf)
 {% if samba_global_extra_settings | default([]) | length > 0 %}
 {%   for setting in samba_global_extra_settings %}
         {{ setting }}
@@ -68,7 +67,6 @@
    pam password change = yes
    map to guest = bad user
 
-   # custom global settings (e.g. include = /etc/samba/conf.d/shares.conf)
 {% if samba_global_extra_settings | default([]) | length > 0 %}
 {%   for setting in samba_global_extra_settings %}
    {{ setting }}
