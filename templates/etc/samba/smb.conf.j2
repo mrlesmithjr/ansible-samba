@@ -3,7 +3,7 @@
 [global]
         dns forwarder = {{ samba_ad_info.dns_forwarder }}
         idmap_ldb:use rfc2307 = yes
-        netbios name = {{ ansible_hostname|upper|truncate(15, True, '') }}
+        netbios name = {{ ansible_facts['hostname'] | upper | truncate(15, True, '') }}
         realm = {{ samba_ad_info.kerberos_realm|upper }}
         server role = {{ samba_server_role }}
         workgroup = {{ samba_ad_info.netbios_domain_name|upper }}
@@ -40,7 +40,7 @@
    workgroup = {{ samba_workgroup|upper }}
    server string = %h server (Samba, Ubuntu)
    dns proxy = no
-   netbios name = {{ ansible_hostname|upper }}
+   netbios name = {{ ansible_facts['hostname'] | upper }}
    security = {{ samba_security }}
 
 #### Networking ####

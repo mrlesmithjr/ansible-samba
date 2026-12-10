@@ -11,7 +11,7 @@ samba_acl_support: false
 samba_timemachine_per_user: false
 samba_ad_info:
   []
-  # ad_dc_hostname: "{{ ansible_hostname }}"
+  # ad_dc_hostname: "{{ ansible_facts['hostname'] }}"
   # ad_dns_domain_name: "{{ pri_domain_name }}"
   # adminpass: P@55w0rd
   # allow_dns_updates: disabled

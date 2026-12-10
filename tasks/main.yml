@@ -2,7 +2,7 @@
 # tasks file for ansible-samba
 - name: Include OS-family tasks for Debian
   ansible.builtin.include_tasks: debian.yml
-  when: ansible_os_family == "Debian"
+  when: ansible_facts['os_family'] == "Debian"
 
 - name: Include samba_groups tasks
   ansible.builtin.include_tasks: samba_groups.yml
