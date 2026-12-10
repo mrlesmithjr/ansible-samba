@@ -65,6 +65,12 @@ samba_primary_domain_controller: "{{ groups[samba_domain_controllers_group][0] }
 # Defines samba security
 samba_security: user
 
+# Extra settings appended to the [global] section of smb.conf. List of
+# strings, each rendered as one line, e.g.:
+#   samba_global_extra_settings:
+#     - "include = /etc/samba/conf.d/shares.conf"
+samba_global_extra_settings: []
+
 # Defines server role
 # (standalone server or active directory domain controller)
 samba_server_role: standalone server

@@ -8,6 +8,12 @@
         server role = {{ samba_server_role }}
         workgroup = {{ samba_ad_info.netbios_domain_name|upper }}
 
+{% if samba_global_extra_settings | default([]) | length > 0 %}
+{%   for setting in samba_global_extra_settings %}
+        {{ setting }}
+{%   endfor %}
+{% endif %}
+
 {% if samba_use_printers %}
         load printers = yes
         printing = {{ samba_printer_type|upper }}
@@ -60,6 +66,12 @@
    passwd chat = *Enter\snew\s*\spassword:* %n\n *Retype\snew\s*\spassword:* %n\n *password\supdated\ssuccessfully* .
    pam password change = yes
    map to guest = bad user
+
+{% if samba_global_extra_settings | default([]) | length > 0 %}
+{%   for setting in samba_global_extra_settings %}
+   {{ setting }}
+{%   endfor %}
+{% endif %}
 
 ########## Domains ###########
 
